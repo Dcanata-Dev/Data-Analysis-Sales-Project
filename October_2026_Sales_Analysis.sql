@@ -1,0 +1,81 @@
+-- ==========================================
+-- OCTOBER 2026 SALES ANALYSIS
+-- Database: october_sales_
+-- Table: sales_orders
+-- Records: 70
+-- ==========================================
+
+
+-- ------------------------------------------
+-- 1. DATA VALIDATION
+-- ------------------------------------------
+
+SELECT
+    COUNT(*) AS total_records,
+    COUNT(region) AS records_with_region,
+    SUM(region IS NULL) AS missing_region
+FROM sales_orders;
+
+
+-- ------------------------------------------
+-- 2. REGIONAL SALES PERFORMANCE
+-- ------------------------------------------
+
+SELECT
+    region,
+    COUNT(*) AS order_count,
+    SUM(quantity * unit_price) AS total_revenue
+FROM sales_orders
+GROUP BY region
+ORDER BY total_revenue DESC;
+
+
+-- ------------------------------------------
+-- 3. REVENUE AFTER DISCOUNTS
+-- ------------------------------------------
+
+SELECT
+    region,
+    SUM(quantity * unit_price) AS gross_revenue,
+    SUM(quantity * unit_price * (1 - discount_rate)) AS net_revenue
+FROM sales_orders
+GROUP BY region
+ORDER BY net_revenue DESC;
+
+
+-- ------------------------------------------
+-- 4. AVERAGE ORDER VALUE
+-- ------------------------------------------
+
+SELECT
+    region,
+    COUNT(*) AS order_count,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue,
+    ROUND(AVG(quantity * unit_price * (1 - discount_rate)), 2) AS average_order_value
+FROM sales_orders
+GROUP BY region
+ORDER BY average_order_value DESC;
+
+
+-- ------------------------------------------
+-- 5. PRODUCT PERFORMANCE
+-- ------------------------------------------
+
+SELECT
+    product,
+    SUM(quantity) AS units_sold,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue
+FROM sales_orders
+GROUP BY product
+ORDER BY net_revenue DESC;
+
+-- 7. Sales Representative Perfomance
+USE october_2026_sales;
+SELECT
+    COALESCE(sales_rep, 'Unassigned') AS sales_rep,
+    COUNT(*) AS order_count,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue,
+    ROUND(AVG(quantity * unit_price * (1 - discount_rate)), 2) AS average_order_value
+FROM sales_orders
+GROUP BY sales_rep
+ORDER BY net_revenue DESC;
