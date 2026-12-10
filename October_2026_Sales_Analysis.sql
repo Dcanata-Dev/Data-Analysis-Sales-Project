@@ -69,7 +69,23 @@ FROM sales_orders
 GROUP BY product
 ORDER BY net_revenue DESC;
 
+-------------------------------------------
+-- 6. MONTHLY SALES PERFOMANCE
+-------------------------------------------
+
+
+SELECT 
+DATE_FORMAT(order_date, '%Y-%m') AS sales_month,
+COUNT(*) AS order_count,
+ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue,
+ROUND(AVG(quantity * unit_price * (1 - discount_rate)), 2) AS average_order_value
+FROM sales_orders
+GROUP BY sales_month
+ORDER BY sales_month;
+
+-------------------------------------------
 -- 7. Sales Representative Perfomance
+-------------------------------------------
 
 SELECT
     COALESCE(sales_rep, 'Unassigned') AS sales_rep,
