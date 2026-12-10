@@ -95,3 +95,15 @@ SELECT
 FROM sales_orders
 GROUP BY sales_rep
 ORDER BY net_revenue DESC;
+
+-- ------------------------------------------
+-- 8. AVERAGE SELLING PRICE BY PRODUCT
+-- ------------------------------------------
+
+SELECT
+    product,
+    SUM(quantity) AS units_sold,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)) / SUM(quantity), 2) AS average_selling_price
+FROM sales_orders
+GROUP BY product
+ORDER BY average_selling_price DESC;
