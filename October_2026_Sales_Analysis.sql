@@ -1,10 +1,10 @@
 -- ==========================================
 -- OCTOBER 2026 SALES ANALYSIS
--- Database: october_sales_
+-- Database: october_2026_sales_
 -- Table: sales_orders
 -- Records: 70
 -- ==========================================
-
+USE october_2026_sales;
 
 -- ------------------------------------------
 -- 1. DATA VALIDATION
@@ -70,7 +70,7 @@ GROUP BY product
 ORDER BY net_revenue DESC;
 
 -- 7. Sales Representative Perfomance
-USE october_2026_sales;
+
 SELECT
     COALESCE(sales_rep, 'Unassigned') AS sales_rep,
     COUNT(*) AS order_count,
