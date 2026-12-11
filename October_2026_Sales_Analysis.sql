@@ -78,6 +78,7 @@ ORDER BY net_revenue DESC;
 SELECT 
 DATE_FORMAT(order_date, '%Y-%m') AS sales_month,
 COUNT(*) AS order_count,
+ROUND(SUM(quantity * unit_price), 2) AS gorss revenue,    
 ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue,
 ROUND(AVG(quantity * unit_price * (1 - discount_rate)), 2) AS average_order_value
 FROM sales_orders
