@@ -92,6 +92,7 @@ ORDER BY sales_month;
 SELECT
     COALESCE(sales_rep, 'Unassigned') AS sales_rep,
     COUNT(*) AS order_count,
+    ROUND(SUM(quantity * unit_price), 2) AS gross_revenue,
     ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue,
     ROUND(AVG(quantity * unit_price * (1 - discount_rate)), 2) AS average_order_value
 FROM sales_orders
