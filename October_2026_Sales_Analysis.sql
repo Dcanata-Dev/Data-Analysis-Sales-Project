@@ -12,8 +12,8 @@ USE october_2026_sales;
 
 SELECT
     COUNT(*) AS total_records,
-    COUNT(region) AS records_with_region,
-    SUM(region IS NULL) AS missing_region
+    SUM(region IS NULL) AS missing_regions,
+    SUM(sales_rep IS NULL) AS unassigned_sales_reps
 FROM sales_orders;
 
 
@@ -103,7 +103,7 @@ ORDER BY net_revenue DESC;
 SELECT
     product,
     SUM(quantity) AS units_sold,
-    ROUND(SUM(quantity * unit_price * (1 - discount_rate)) / SUM(quantity), 2) AS average_selling_price
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)) / SUM(quantity), 2) AS average_net_price_per_unit
 FROM sales_orders
 GROUP BY product
 ORDER BY average_selling_price DESC;
