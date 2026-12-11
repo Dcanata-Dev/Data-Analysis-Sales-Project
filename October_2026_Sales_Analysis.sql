@@ -36,8 +36,8 @@ ORDER BY total_revenue DESC;
 
 SELECT
     region,
-    SUM(quantity * unit_price) AS gross_revenue,
-    SUM(quantity * unit_price * (1 - discount_rate)) AS net_revenue
+    ROUND(SUM(quantity * unit_price), 2) AS gross_revenue,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue
 FROM sales_orders
 GROUP BY region
 ORDER BY net_revenue DESC;
