@@ -24,7 +24,7 @@ FROM sales_orders;
 SELECT
     region,
     COUNT(*) AS order_count,
-    SUM(quantity * unit_price) AS total_revenue
+    ROUND(SUM(quantity * unit_price), 2) AS gross_revenue
 FROM sales_orders
 GROUP BY region
 ORDER BY total_revenue DESC;
@@ -64,6 +64,7 @@ ORDER BY average_order_value DESC;
 SELECT
     product,
     SUM(quantity) AS units_sold,
+    ROUND(SUM(quantity * unit_price), 2) AS gross_revenue,
     ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue
 FROM sales_orders
 GROUP BY product
