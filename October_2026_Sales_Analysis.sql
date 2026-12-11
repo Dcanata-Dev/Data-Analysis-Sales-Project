@@ -110,3 +110,16 @@ SELECT
 FROM sales_orders
 GROUP BY product
 ORDER BY average_selling_price DESC;
+
+-- ------------------------------------------
+-- 9. MONTHLY PRODUCT PERFORMANCE
+-- ------------------------------------------
+
+SELECT
+    product,
+    DATE_FORMAT(order_date, '%Y-%m') AS sales_month,
+    SUM(quantity) AS units_sold,
+    ROUND(SUM(quantity * unit_price * (1 - discount_rate)), 2) AS net_revenue
+FROM sales_orders
+GROUP BY product, sales_month
+ORDER BY product, sales_month;
