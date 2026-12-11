@@ -1,10 +1,11 @@
-# October 2026 Sales Analysis
+# Sales Analysis Project Overview
 
 ## 1. Project Overview
 
-This project analyzes October 2026 sales data using Excel and MySQL. The goal was to clean and validate the dataset, investigate data-quality issues, and use SQL queries to identify sales trends and performance across several categories.
+This project analyzes sales transaction data covering October 1 through December 9, 2026. The dataset contains 70 sales records and was prepared and cleaned using Microsoft Excel before being imported into MySQL for further analysis.
 
-The project demonstrates practical skills in data cleaning, SQL querying, data aggregation, and interpreting business results.
+The objective was to evaluate sales performance across products, regions, payment methods, and sales representatives while identifying revenue trends and data-quality issues. SQL queries were used to validate the dataset, calculate gross and net revenue, and examine monthly performance.
+
 
 ### Tools Used
 - Microsoft Excel – Data cleaning and preparation
@@ -19,13 +20,13 @@ The original dataset contained 70 sales records after duplicate removal.
 Data preparation included:
 
 - Converting text-formatted dates into valid date values.
-- Identifying and investigating missing sales representative information.
+- Identifying and investigating missing sales representative information. The unassigned record was retained rather than assigning an    unsupported value.
 - Standardizing region names and correcting inconsistent capitalization.
-- Identifying inconsistent payment method formatting.
-- Investigating a missing unit price.
+- Identifying and correcting inconsistent payment method formatting.
+- Investigating a missing unit price and documneting the issue without assuming a replacement value.
 - Identifying and removing an exact duplicate order.
 
-The original worksheet was preserved, with corrections and findings documented separately.
+The original worksheet was preserved, with corrections and data-quality findings documented separately.
 
 ## 3. Regional Sales Performance
 
