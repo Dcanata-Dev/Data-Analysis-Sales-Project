@@ -1,6 +1,6 @@
 -- ==========================================
--- OCTOBER 2026 SALES ANALYSIS
--- Database: october_2026_sales_
+-- SALES ANALYSIS OCTOBER - DECEMBER 2026
+-- Database: october_2026_sales
 -- Table: sales_orders
 -- Records: 70
 -- ==========================================
@@ -70,7 +70,7 @@ GROUP BY product
 ORDER BY net_revenue DESC;
 
 -------------------------------------------
--- 6. MONTHLY SALES PERFOMANCE
+-- 6. MONTHLY SALES PERFORMANCE
 -------------------------------------------
 
 
@@ -84,7 +84,7 @@ GROUP BY sales_month
 ORDER BY sales_month;
 
 -------------------------------------------
--- 7. Sales Representative Perfomance
+-- 7. SALES REPRESENTATIVE PERFORMANCE
 -------------------------------------------
 
 SELECT
