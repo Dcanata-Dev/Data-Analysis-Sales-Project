@@ -156,7 +156,7 @@ Several data-quality issues were identified during preparation and analysis.
 | Missing unit price | Investigated and documented |
 | Extra spaces in representative name | Corrected using SQL REPLACE() |
 
-The missing sales representative was not assigned to someone without supporting evidence. The missing unit price was investigated but not silently replaced with an assumed value.
+The missing sales representative was not assigned to someone without supporting evidence. The missing unit price was investigated but not silently replaced with an assumed value. Product capitalization inconsistancies were also documneted rather than silently changing the original data.
 
 ## 9. Overall Conclusions
 
